@@ -277,7 +277,7 @@
                 <div class="text-gold">✦</div>
             </div>
 
-            <form method="post" action="{{ url('rsvp/guest/' . $data->id . '/update') }}" id="rsvpForm"
+            <form method="post" action="{{ url('rsvp/guest/' . $data->uuid . '/update') }}" id="rsvpForm"
                 class="relative bg-paper border border-lineColor rounded-3xl p-7 sm:p-9 max-w-xl mx-auto shadow-[0_15px_40px_rgba(110,77,32,0.06)]">
                 @csrf
                 @method('PUT')
@@ -303,6 +303,19 @@
                         <p class="text-xs text-inkMuted mt-1">Terima kasih atas konfirmasi kehadiran yang telah Anda
                             berikan.</p>
                     </div>
+
+                    @if ($data->is_private_cat)
+                        @php($entryQr = $data->entryQrDataUri())
+                        <!-- QR Masuk Tamu Private -->
+                        <div id="entryQrBox"
+                            class="text-center border border-goldBorder bg-white rounded-2xl p-5 mb-6 {{ $entryQr ? '' : 'hidden' }}">
+                            <span class="text-xs text-goldDark uppercase tracking-wider font-semibold">QR Code Masuk</span>
+                            <img id="entryQrImage" @if ($entryQr) src="{{ $entryQr }}" @endif
+                                alt="QR code masuk untuk {{ $data->name }}" class="w-52 h-52 mx-auto my-3">
+                            <p class="text-[11px] text-inkMuted leading-relaxed">Tunjukkan QR ini kepada penerima tamu di
+                                Lantai 2 Gedung. Simpan dengan screenshot.</p>
+                        </div>
+                    @endif
 
                     <!-- Ringkasan Data Konfirmasi -->
                     <div class="bg-stone-50 border border-lineColor rounded-2xl p-4 sm:p-5 mb-6 space-y-3.5 text-xs">

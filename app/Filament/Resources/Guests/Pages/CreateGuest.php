@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Guests\Pages;
 
+use App\Filament\Resources\Guests\Actions\GuestActions;
 use App\Filament\Resources\Guests\GuestResource;
 use App\Models\Guest;
 use Filament\Resources\Pages\CreateRecord;
@@ -13,6 +14,18 @@ class CreateGuest extends CreateRecord
 {
     protected static string $resource = GuestResource::class;
 
+    protected function getHeaderActions(): array
+    {
+        return [
+            GuestActions::back(fn (): string => GuestResource::getUrl('index')),
+        ];
+    }
+
+    protected function getRedirectUrl(): string
+    {
+        return GuestResource::getUrl('index');
+    }
+
 
     protected function handleRecordCreation(array $data): Model
     {
@@ -22,6 +35,7 @@ class CreateGuest extends CreateRecord
             'is_private_cat' => $data['is_private_cat'],
             'has_answer' => $data['has_answer'],
             'amount_of_guest' => $data['amount_of_guest'],
+            'wishes' => $data['wishes'] ?? null,
             'uuid' => Str::uuid()->toString(),
         ]);
 

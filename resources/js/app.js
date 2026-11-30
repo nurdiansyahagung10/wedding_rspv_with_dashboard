@@ -379,6 +379,14 @@ document.addEventListener("DOMContentLoaded", () => {
                     }
                 }
 
+                const qrBox = document.getElementById("entryQrBox");
+                if (qrBox) {
+                    if (result.data.qr) {
+                        document.getElementById("entryQrImage").src = result.data.qr;
+                    }
+                    qrBox.classList.toggle("hidden", !result.data.qr);
+                }
+
                 // Switch to summary view
                 if (rsvpFormContent) rsvpFormContent.classList.add("hidden");
                 if (rsvpSummary) rsvpSummary.classList.remove("hidden");

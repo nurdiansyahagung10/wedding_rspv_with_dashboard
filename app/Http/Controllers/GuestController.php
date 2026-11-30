@@ -36,8 +36,8 @@ class GuestController extends Controller
         ]);
     }
 
-    public function update(Request $request,$id){
-        $data = $this->model::find($id);
+    public function update(Request $request,$uuid){
+        $data = $this->model::where('uuid', $uuid)->first();
         if($data == null){
             if ($request->wantsJson() || $request->ajax()) {
                 return response()->json(['success' => false, 'message' => 'Data tamu tidak ditemukan'], 404);
@@ -66,6 +66,7 @@ class GuestController extends Controller
                     'amount_of_guest' => (int) ($data->amount_of_guest ?? 1),
                     'is_private_cat' => (bool) $data->is_private_cat,
                     'wishes' => (string) ($data->wishes ?? ''),
+                    'qr' => $data->entryQrDataUri(),
                 ],
             ]);
         }

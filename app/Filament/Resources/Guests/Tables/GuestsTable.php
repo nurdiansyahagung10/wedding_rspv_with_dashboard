@@ -2,7 +2,7 @@
 
 namespace App\Filament\Resources\Guests\Tables;
 
-use Filament\Actions\Action;
+use App\Filament\Resources\Guests\Actions\GuestActions;
 use Filament\Actions\BulkAction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
@@ -28,9 +28,10 @@ class GuestsTable
                     ->weight('bold'),
 
                 IconColumn::make('is_attending')
+                    ->label('Hadir')
                     ->boolean(),
                 IconColumn::make('has_answer')
-                    ->label('has_answer')
+                    ->label('Sudah RSVP')
                     ->boolean()
                     ->trueIcon('heroicon-o-check-circle')
                     ->falseIcon('heroicon-o-clock')
@@ -127,25 +128,9 @@ class GuestsTable
                   ]),
           ])
             ->actions([
-              Action::make('confirmAttendance')
-                  ->label('Konfirmasi Hadir')
-                  ->icon('heroicon-o-check-badge')
-                  ->color('success')
-                  ->visible(fn ($record) => ! $record->is_checked_in)
-                  ->action(fn ($record) => $record->update([
-                    'is_checked_in' => true,
-                    'checked_in_at' => now(),
-                  ])),
-              Action::make('cancelAttendance')
-                  ->label('Batalkan Check-in')
-                  ->icon('heroicon-o-x-mark')
-                  ->color('gray')
-                  ->requiresConfirmation()
-                  ->visible(fn ($record) => $record->is_checked_in)
-                  ->action(fn ($record) => $record->update([
-                    'is_checked_in' => false,
-                    'checked_in_at' => null,
-                  ])),
+              GuestActions::verifyQr(),
+              GuestActions::confirmAttendance(),
+              GuestActions::cancelAttendance(),
               EditAction::make(),
               DeleteAction::make()->visible(fn () => ! auth()->user()->isStaff()),
           ])
@@ -157,7 +142,9 @@ class GuestsTable
                     ->color('success')
                     ->requiresConfirmation()
                     ->modalHeading('Konfirmasi kehadiran tamu terpilih?')
+                    ->modalDescription('Tamu Lantai 2 dilewati karena check-in lewat scan QR.')
                     ->action(fn (Collection $records) => $records
+                        ->where('is_private_cat', false)
                         ->where('is_checked_in', false)
                         ->each->update(['is_checked_in' => true, 'checked_in_at' => now()]))
                     ->deselectRecordsAfterCompletion(),

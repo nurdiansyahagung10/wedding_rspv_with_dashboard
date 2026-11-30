@@ -38,12 +38,12 @@ class GuestCategoryBreakdownChart extends ChartWidget
                 [
                     'label' => 'Total Undangan (Form)',
                     'data' => $invitationCounts,
-                    'backgroundColor' => '#f59e0b', // Amber / Gold
+                    'backgroundColor' => '#0a76eb',
                 ],
                 [
                     'label' => 'Total Fisik Orang (Pax)',
                     'data' => $paxCounts,
-                    'backgroundColor' => '#6366f1', // Indigo
+                    'backgroundColor' => '#c2702e',
                 ],
             ],
             'labels' => ['Keluarga KSP / Umum', 'Teman & Kolega Pengantin'],

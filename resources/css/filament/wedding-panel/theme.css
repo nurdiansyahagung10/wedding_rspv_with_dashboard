@@ -1,0 +1,446 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+
+/* Design system "Linear-style" (DESIGN.md). Aturan komponen sengaja di luar
+   @layer supaya menang atas gaya bawaan Filament. */
+
+/* ================= Token ================= */
+/* Default terang; mode gelap ditimpa lewat class .dark milik Filament. */
+@theme static {
+    --color-canvas: #f7f7f8;
+    --color-panel: #fcfcfc;
+    --color-surface: #ffffff;
+    --color-surface-2: #f8f8f9;
+    --color-surface-3: #f1f1f3;
+    --color-line: #e8e8eb;
+    --color-line-strong: #d4d4d8;
+    --color-ink: #18181b;
+    --color-body: #3f3f46;
+    --color-muted: #71717a;
+    --color-faint: #a1a1aa;
+    --color-brand: #0a76eb;
+    --color-primary: #18181b;
+    --color-primary-hover: #3f3f46;
+    --color-on-primary: #ffffff;
+    --color-success-soft: #dcf5e7;
+    --color-success-ink: #157347;
+    --color-warning-soft: #fff1c2;
+    --color-warning-ink: #8a5a00;
+    --color-danger-soft: #ffe4dc;
+    --color-danger-ink: #c2410c;
+    --color-info-soft: #e0efff;
+    --color-info-ink: #0a63c9;
+}
+
+:root.dark {
+    --color-canvas: #0c0c0e;
+    --color-panel: #0f0f11;
+    --color-surface: #121214;
+    --color-surface-2: #161618;
+    --color-surface-3: #1d1d20;
+    --color-line: #222226;
+    --color-line-strong: #34343a;
+    --color-ink: #f4f4f5;
+    --color-body: #c6c6cb;
+    --color-muted: #8b8b93;
+    --color-faint: #5d5d65;
+    --color-brand: #1f7bf2;
+    --color-primary: #ededef;
+    --color-primary-hover: #ffffff;
+    --color-on-primary: #0c0c0e;
+    --color-success-soft: #0f2819;
+    --color-success-ink: #4cc97a;
+    --color-warning-soft: #2a2010;
+    --color-warning-ink: #e6b04a;
+    --color-danger-soft: #2c1412;
+    --color-danger-ink: #f27a70;
+    --color-info-soft: #0e1e35;
+    --color-info-ink: #5aa2f7;
+}
+
+/* ================= Base ================= */
+html.fi {
+    font-feature-settings: 'cv01', 'ss03';
+    -webkit-tap-highlight-color: transparent;
+}
+
+.fi-body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.005em;
+    @apply antialiased;
+}
+
+.fi-body :is(h1, h2, h3) {
+    letter-spacing: -0.022em;
+}
+
+::selection {
+    background-color: rgb(47 134 235 / 0.4);
+    color: #fff;
+}
+
+.fi-body :is(input, textarea)::placeholder {
+    color: var(--color-faint);
+}
+
+/* ================= Layout ================= */
+/* Sidebar */
+.fi-main-sidebar {
+    @apply bg-canvas border-e border-line;
+}
+
+.fi-sidebar-header {
+    @apply h-12 justify-start bg-transparent px-4 shadow-none ring-0;
+}
+
+:not(.fi-body-has-topbar) .fi-sidebar-header .fi-logo {
+    @apply ms-0;
+}
+
+.fi-sidebar-nav {
+    @apply gap-y-4 px-3 py-3;
+}
+
+.fi-sidebar-nav-groups {
+    @apply mx-0 gap-y-4;
+}
+
+.fi-sidebar-nav-groups .fi-sidebar-group-items {
+    @apply gap-y-px;
+}
+
+.fi-sidebar-item-btn {
+    @apply h-9 justify-start gap-x-2.5 rounded-md px-2 py-0 lg:h-[1.875rem];
+}
+
+.fi-sidebar-item-btn > .fi-icon {
+    @apply size-4 text-muted;
+}
+
+.fi-sidebar-item-label {
+    @apply text-[0.8125rem] font-normal text-body;
+}
+
+.fi-sidebar-item.fi-sidebar-item-has-url > .fi-sidebar-item-btn:hover {
+    @apply bg-ink/4;
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    @apply bg-ink/6;
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-sidebar-item-label {
+    @apply font-medium text-ink;
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-icon {
+    @apply text-ink;
+}
+
+.fi-sidebar-item-btn:focus-visible {
+    @apply outline-2 -outline-offset-2 outline-brand;
+}
+
+.fi-sidebar-header-controls {
+    @apply px-3 after:hidden;
+}
+
+.fi-sidebar-footer {
+    @apply mx-0 border-t border-line px-3 py-3;
+}
+
+.fi-sidebar .fi-user-menu-trigger {
+    @apply rounded-md p-1.5 text-[0.8125rem] hover:bg-ink/4;
+}
+
+/* Header mobile melayang */
+@media (width < 64rem) {
+    .fi-body:not(.fi-body-has-topbar) > .fi-layout-sidebar-toggle-btn-ctn {
+        @apply fixed inset-x-3 top-3 z-20 flex h-13 items-center gap-3 rounded-2xl border border-line bg-surface/80 px-4 py-0 shadow-md backdrop-blur-xl;
+    }
+
+    .fi-body:not(.fi-body-has-topbar) > .fi-layout-sidebar-toggle-btn-ctn::after {
+        content: 'Christy & Gideon';
+        @apply text-[0.8125rem] font-semibold text-ink;
+    }
+
+    .fi-body:not(.fi-body-has-topbar) .fi-main-ctn {
+        @apply pt-16;
+    }
+}
+
+/* Desktop: hanya panel konten yang scroll */
+@media (width >= 64rem) {
+    .fi-body:not(.fi-body-has-topbar) {
+        @apply h-dvh overflow-hidden;
+    }
+
+    .fi-body .fi-layout {
+        @apply h-dvh;
+    }
+
+    .fi-body .fi-main-sidebar {
+        @apply h-dvh border-e-0;
+    }
+
+    .fi-body:not(.fi-body-has-topbar) .fi-main-ctn {
+        @apply h-dvh min-h-0 pe-2 pb-2;
+    }
+
+    .fi-body .fi-main {
+        @apply min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-xl border border-line bg-panel shadow-xs;
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-line-strong) transparent;
+    }
+}
+
+.panel-topbar {
+    @apply hidden h-12 shrink-0 items-center justify-between gap-3 px-2 lg:flex;
+}
+
+.fi-main {
+    @apply px-4 sm:px-6 lg:px-10;
+}
+
+.fi-page {
+    @apply mx-auto w-full max-w-[1400px];
+}
+
+.fi-page-header-main-ctn {
+    @apply gap-y-6 pt-4 pb-10 sm:gap-y-8 lg:pt-8;
+}
+
+/* Breadcrumb sudah ada di topbar. */
+.fi-header .fi-breadcrumbs {
+    @apply hidden;
+}
+
+.fi-header-heading {
+    @apply text-2xl leading-9 font-semibold tracking-[-0.035em] text-ink sm:text-[1.75rem];
+}
+
+/* ================= Permukaan ================= */
+.fi-section:not(.fi-section-not-contained):not(.fi-aside),
+.fi-wi-stats-overview-stat {
+    @apply rounded-xl border border-line bg-surface shadow-xs ring-0;
+}
+
+.fi-ta-ctn,
+.fi-simple-main {
+    @apply rounded-2xl border border-line bg-surface shadow-xs ring-0;
+}
+
+.fi-section.fi-section-has-header:not(.fi-collapsed) > .fi-section-content-ctn {
+    @apply border-line;
+}
+
+.fi-section-header-heading {
+    @apply text-sm font-semibold text-ink;
+}
+
+.fi-section-header-description {
+    @apply text-[0.8125rem] text-muted;
+}
+
+.fi-modal-window {
+    @apply rounded-2xl border border-line bg-surface shadow-2xl ring-0;
+}
+
+.fi-modal > .fi-modal-close-overlay,
+.fi-sidebar-close-overlay {
+    @apply bg-black/40 backdrop-blur-[2px];
+}
+
+.fi-dropdown-panel {
+    @apply rounded-lg border border-line bg-surface shadow-lg ring-0;
+}
+
+.fi-dropdown-list-item {
+    @apply rounded-md text-[0.8125rem];
+}
+
+.fi-no-notification {
+    @apply rounded-xl border border-line bg-surface ring-0;
+}
+
+/* ================= Statistik ================= */
+.fi-wi-stats-overview-stat {
+    @apply p-4 sm:p-5;
+}
+
+.fi-wi-stats-overview-stat-label {
+    @apply text-[0.8125rem] font-normal text-muted;
+}
+
+.fi-wi-stats-overview-stat-value {
+    @apply text-xl font-semibold tracking-[-0.03em] text-ink sm:text-2xl;
+}
+
+.fi-wi-stats-overview-stat-description {
+    @apply text-xs;
+}
+
+/* Mobile: deretan kartu geser, kartu berikutnya mengintip. */
+@media (width < 48rem) {
+    .fi-wi-stats-overview .fi-grid {
+        @apply flex snap-x snap-mandatory overflow-x-auto;
+        scrollbar-width: none;
+    }
+
+    .fi-wi-stats-overview .fi-grid > * {
+        @apply w-4/5 shrink-0 snap-start sm:w-[46%];
+    }
+}
+
+/* ================= Tabel ================= */
+.fi-ta-table > thead > tr,
+.fi-ta-header-cell {
+    @apply bg-surface-2;
+}
+
+.fi-ta-header-cell {
+    @apply text-xs font-medium text-muted;
+}
+
+.fi-ta-table,
+.fi-ta-table > tbody,
+.fi-ta-table > tbody > tr {
+    @apply divide-line;
+}
+
+.fi-ta-row.fi-clickable:hover {
+    @apply bg-ink/4;
+}
+
+.fi-ta-text-item {
+    @apply text-[0.8125rem];
+}
+
+/* ================= Tombol ================= */
+.fi-btn {
+    @apply min-h-10 rounded-lg px-3 py-1.5 text-[0.8125rem] font-medium shadow-xs sm:min-h-8;
+}
+
+.fi-btn:focus-visible {
+    @apply ring-0 outline-2 outline-offset-2 outline-brand;
+}
+
+/* Tombol utama netral, bukan warna aksen. */
+.fi-btn.fi-color-primary:not(.fi-outlined) {
+    @apply border border-transparent bg-primary text-on-primary hover:bg-primary-hover hover:text-on-primary;
+}
+
+.fi-btn.fi-color-primary:not(.fi-outlined) > .fi-icon {
+    @apply text-on-primary;
+}
+
+/* Sekunder (outline) */
+.fi-btn.fi-color-gray,
+.fi-btn:not(.fi-color),
+.fi-btn.fi-outlined {
+    @apply border border-line bg-surface text-ink ring-0 hover:border-line-strong hover:bg-surface-3;
+}
+
+.fi-btn.fi-color-gray > .fi-icon,
+.fi-btn:not(.fi-color) > .fi-icon {
+    @apply text-muted;
+}
+
+/* Status: tidak diisi solid, hanya teks berwarna. */
+.fi-btn.fi-color-danger,
+.fi-btn.fi-color-success,
+.fi-btn.fi-color-warning {
+    @apply border border-line bg-surface-2;
+}
+
+.fi-btn.fi-color-danger,
+.fi-btn.fi-color-danger > .fi-icon {
+    @apply text-danger-ink;
+}
+
+.fi-btn.fi-color-success,
+.fi-btn.fi-color-success > .fi-icon {
+    @apply text-success-ink;
+}
+
+.fi-btn.fi-color-warning,
+.fi-btn.fi-color-warning > .fi-icon {
+    @apply text-warning-ink;
+}
+
+.fi-btn.fi-color-danger:hover {
+    @apply bg-danger-soft;
+}
+
+.fi-btn.fi-color-success:hover {
+    @apply bg-success-soft;
+}
+
+.fi-btn.fi-color-warning:hover {
+    @apply bg-warning-soft;
+}
+
+.fi-icon-btn {
+    @apply rounded-lg;
+}
+
+/* ================= Tag status ================= */
+.fi-badge {
+    @apply h-[1.125rem] rounded border border-line bg-surface px-1.5 py-0 text-[0.625rem] font-semibold tracking-[0.04em] text-body uppercase ring-0;
+}
+
+.fi-badge.fi-color-success {
+    @apply border-transparent bg-success-soft text-success-ink;
+}
+
+.fi-badge.fi-color-warning {
+    @apply border-transparent bg-warning-soft text-warning-ink;
+}
+
+.fi-badge.fi-color-danger {
+    @apply border-transparent bg-danger-soft text-danger-ink;
+}
+
+.fi-badge.fi-color-info {
+    @apply border-transparent bg-info-soft text-info-ink;
+}
+
+.fi-badge .fi-icon {
+    @apply size-3 text-current;
+}
+
+/* ================= Form ================= */
+.fi-fo-field-label-content {
+    @apply text-[0.8125rem] font-medium text-ink;
+}
+
+.fi-input-wrp {
+    @apply rounded-xl bg-canvas/30 shadow-none ring-line;
+}
+
+.fi-input-wrp:not(.fi-disabled):not(.fi-invalid):focus-within {
+    @apply bg-surface ring-2 ring-line-strong;
+}
+
+.fi-input-wrp.fi-disabled {
+    @apply bg-surface-3;
+}
+
+/* 16px di mobile supaya iOS tidak zoom. */
+.fi-input,
+.fi-select-input,
+.fi-fo-textarea textarea {
+    @apply text-base sm:text-sm;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fi-body *,
+    .fi-body *::before,
+    .fi-body *::after {
+        transition-duration: 0.01ms !important;
+    }
+}

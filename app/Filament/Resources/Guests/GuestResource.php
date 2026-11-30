@@ -25,7 +25,7 @@ class GuestResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
-    protected static ?string $recordTitleAttribute = 'Guest';
+    protected static ?string $recordTitleAttribute = 'name';
 
     public static function canCreate(): bool
     {

@@ -39,8 +39,8 @@ class GuestRsvpTrendChart extends ChartWidget
                 [
                     'label' => 'Konfirmasi Hadir',
                     'data' => $hadirCounts,
-                    'borderColor' => '#16a34a', // Hijau
-                    'backgroundColor' => 'rgba(22, 163, 74, 0.1)',
+                    'borderColor' => '#15803d', // Hijau
+                    'backgroundColor' => 'rgba(21, 128, 61, 0.1)',
                     'fill' => true,
                     'tension' => 0.3,
                 ],
