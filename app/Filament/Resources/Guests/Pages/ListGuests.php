@@ -21,10 +21,11 @@ class ListGuests extends ListRecords
     {
         return [
             GuestActions::scanQr(),
-            Auth::user()->isStaff() ?: CreateAction::make()
+            CreateAction::make()
                 ->label('Tambah Tamu')
                 ->icon(Heroicon::OutlinedPlus)
-                ->color('gray'),
+                ->color('gray')
+                ->visible(fn() => !Auth::user()->isStaff())
         ];
     }
 }
