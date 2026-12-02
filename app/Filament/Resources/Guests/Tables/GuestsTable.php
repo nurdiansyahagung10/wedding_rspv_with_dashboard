@@ -128,7 +128,6 @@ class GuestsTable
                     ]),
             ])
             ->actions([
-                GuestActions::verifyQr(),
                 GuestActions::confirmAttendance(),
                 GuestActions::cancelAttendance(),
                 EditAction::make(),
