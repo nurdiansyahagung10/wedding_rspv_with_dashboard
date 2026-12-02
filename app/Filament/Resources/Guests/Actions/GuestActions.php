@@ -26,7 +26,7 @@ class GuestActions
             ->icon(Heroicon::OutlinedQrCode)
             ->modalHeading('Scan QR Tamu')
             ->modalWidth('md')
-            ->modalContent(fn () => view('filament.guests.qr-scanner', ['expectedGuestId' => null]))
+            ->modalContent(fn() => view('filament.guests.qr-scanner', ['expectedGuestId' => null]))
             ->modalSubmitAction(false)
             ->modalCancelActionLabel('Tutup');
     }
@@ -36,10 +36,10 @@ class GuestActions
         return Action::make('verifyQr')
             ->label('Verifikasi')
             ->icon(Heroicon::OutlinedQrCode)
-            ->visible(fn (Guest $record): bool => $record->is_private_cat)
-            ->modalHeading(fn (Guest $record): string => 'Verifikasi '.$record->name)
+            ->visible(fn(Guest $record): bool => $record->is_private_cat)
+            ->modalHeading(fn(Guest $record): string => 'Verifikasi ' . $record->name)
             ->modalWidth('md')
-            ->modalContent(fn (Guest $record) => view('filament.guests.qr-scanner', ['expectedGuestId' => $record->id]))
+            ->modalContent(fn(Guest $record) => view('filament.guests.qr-scanner', ['expectedGuestId' => $record->id]))
             ->modalSubmitAction(false)
             ->modalCancelActionLabel('Tutup');
     }
@@ -51,7 +51,7 @@ class GuestActions
             ->icon(Heroicon::OutlinedCheckBadge)
             ->color('success')
             // Tamu Lantai 2 check-in lewat tombol "Verifikasi" (scan QR).
-            ->visible(fn (Guest $record): bool => ! $record->is_private_cat && ! $record->is_checked_in)
+            ->visible(fn(Guest $record): bool => !$record->is_checked_in)
             ->successNotificationTitle('Kehadiran dikonfirmasi')
             ->action(function (Guest $record, Action $action): void {
                 $record->update(['is_checked_in' => true, 'checked_in_at' => now()]);
@@ -66,7 +66,7 @@ class GuestActions
             ->icon(Heroicon::OutlinedArrowUturnLeft)
             ->color('gray')
             ->requiresConfirmation()
-            ->visible(fn (Guest $record): bool => $record->is_checked_in)
+            ->visible(fn(Guest $record): bool => $record->is_checked_in)
             ->successNotificationTitle('Check-in dibatalkan')
             ->action(function (Guest $record, Action $action): void {
                 $record->update(['is_checked_in' => false, 'checked_in_at' => null]);
@@ -80,8 +80,8 @@ class GuestActions
             ->label('Lihat Undangan')
             ->icon(Heroicon::OutlinedArrowTopRightOnSquare)
             ->color('gray')
-            ->visible(fn (): bool => ! auth()->user()->isStaff())
-            ->url(fn (Guest $record): string => rtrim(env('APP_DOMAIN_URL') ?: url('/'), '/').'/'.$record->uuid)
+            ->visible(fn(): bool => !auth()->user()->isStaff())
+            ->url(fn(Guest $record): string => rtrim(env('APP_DOMAIN_URL') ?: url('/'), '/') . '/' . $record->uuid)
             ->openUrlInNewTab();
     }
 }
