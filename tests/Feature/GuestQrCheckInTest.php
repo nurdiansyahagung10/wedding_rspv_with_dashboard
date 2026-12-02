@@ -185,3 +185,34 @@ it('opens the scanner from the header and from a guest row', function () {
         ->mountTableAction('verifyQr', $guest)
         ->assertMountedActionModalSeeHtml("guestQrScanner({$guest->id})");
 });
+
+it('lets an admin download a QR PNG and marks the guest as attending', function () {
+    $this->actingAs(User::factory()->create(['role' => 'admin']));
+    $guest = makeGuest(['has_answer' => false, 'is_attending' => false]);
+
+    Livewire::test(ListGuests::class)
+        ->callTableAction('downloadQr', $guest)
+        ->assertFileDownloaded($guest->entryQrFilename());
+
+    expect($guest->refresh()->hasEntryQr())->toBeTrue();
+});
+
+it('bulk downloads a QR zip for selected private guests only', function () {
+    $this->actingAs(User::factory()->create(['role' => 'admin']));
+    $private = makeGuest(['has_answer' => false, 'is_attending' => false]);
+    $regular = makeGuest(['is_private_cat' => false, 'has_answer' => false, 'is_attending' => false]);
+
+    Livewire::test(ListGuests::class)
+        ->callTableBulkAction('bulkDownloadQr', [$private, $regular])
+        ->assertFileDownloaded('qr-tamu-lantai2.zip');
+
+    expect($private->refresh()->hasEntryQr())->toBeTrue()
+        ->and((bool) $regular->refresh()->has_answer)->toBeFalse();
+});
+
+it('hides QR download from staff', function () {
+    actingAsStaff();
+    $guest = makeGuest();
+
+    Livewire::test(ListGuests::class)->assertTableActionHidden('downloadQr', $guest);
+});

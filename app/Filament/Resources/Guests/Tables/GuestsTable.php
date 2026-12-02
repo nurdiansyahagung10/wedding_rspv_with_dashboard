@@ -128,6 +128,7 @@ class GuestsTable
                     ]),
             ])
             ->actions([
+                GuestActions::downloadQr(),
                 GuestActions::confirmAttendance(),
                 GuestActions::cancelAttendance(),
                 EditAction::make(),
@@ -135,6 +136,7 @@ class GuestsTable
             ])
             ->bulkActions([
                 BulkActionGroup::make([
+                    GuestActions::bulkDownloadQr(),
                     BulkAction::make('bulkConfirmAttendance')
                         ->label('Konfirmasi Hadir')
                         ->icon('heroicon-o-check-badge')
