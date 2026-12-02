@@ -117,7 +117,7 @@ html.fi {
     @apply h-9 justify-start gap-x-2.5 rounded-md px-2 py-0 lg:h-[1.875rem];
 }
 
-.fi-sidebar-item-btn > .fi-icon {
+.fi-sidebar-item-btn>.fi-icon {
     @apply size-4 text-muted;
 }
 
@@ -125,19 +125,19 @@ html.fi {
     @apply text-[0.8125rem] font-normal text-body;
 }
 
-.fi-sidebar-item.fi-sidebar-item-has-url > .fi-sidebar-item-btn:hover {
+.fi-sidebar-item.fi-sidebar-item-has-url>.fi-sidebar-item-btn:hover {
     @apply bg-ink/4;
 }
 
-.fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+.fi-sidebar-item.fi-active>.fi-sidebar-item-btn {
     @apply bg-ink/6;
 }
 
-.fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-sidebar-item-label {
+.fi-sidebar-item.fi-active>.fi-sidebar-item-btn>.fi-sidebar-item-label {
     @apply font-medium text-ink;
 }
 
-.fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-icon {
+.fi-sidebar-item.fi-active>.fi-sidebar-item-btn>.fi-icon {
     @apply text-ink;
 }
 
@@ -150,7 +150,7 @@ html.fi {
 }
 
 .fi-sidebar-footer {
-    @apply mx-0 border-t border-line px-3 py-3;
+    @apply mx-0 my-0 border-t border-line px-3 py-3;
 }
 
 .fi-sidebar .fi-user-menu-trigger {
@@ -159,11 +159,11 @@ html.fi {
 
 /* Header mobile melayang */
 @media (width < 64rem) {
-    .fi-body:not(.fi-body-has-topbar) > .fi-layout-sidebar-toggle-btn-ctn {
+    .fi-body:not(.fi-body-has-topbar)>.fi-layout-sidebar-toggle-btn-ctn {
         @apply fixed inset-x-3 top-3 z-20 flex h-13 items-center gap-3 rounded-2xl border border-line bg-surface/80 px-4 py-0 shadow-md backdrop-blur-xl;
     }
 
-    .fi-body:not(.fi-body-has-topbar) > .fi-layout-sidebar-toggle-btn-ctn::after {
+    .fi-body:not(.fi-body-has-topbar)>.fi-layout-sidebar-toggle-btn-ctn::after {
         content: 'Christy & Gideon';
         @apply text-[0.8125rem] font-semibold text-ink;
     }
@@ -174,7 +174,7 @@ html.fi {
 }
 
 /* Desktop: hanya panel konten yang scroll */
-@media (width >= 64rem) {
+@media (width >=64rem) {
     .fi-body:not(.fi-body-has-topbar) {
         @apply h-dvh overflow-hidden;
     }
@@ -234,7 +234,7 @@ html.fi {
     @apply rounded-2xl border border-line bg-surface shadow-xs ring-0;
 }
 
-.fi-section.fi-section-has-header:not(.fi-collapsed) > .fi-section-content-ctn {
+.fi-section.fi-section-has-header:not(.fi-collapsed)>.fi-section-content-ctn {
     @apply border-line;
 }
 
@@ -250,7 +250,7 @@ html.fi {
     @apply rounded-2xl border border-line bg-surface shadow-2xl ring-0;
 }
 
-.fi-modal > .fi-modal-close-overlay,
+.fi-modal>.fi-modal-close-overlay,
 .fi-sidebar-close-overlay {
     @apply bg-black/40 backdrop-blur-[2px];
 }
@@ -291,13 +291,13 @@ html.fi {
         scrollbar-width: none;
     }
 
-    .fi-wi-stats-overview .fi-grid > * {
-        @apply w-4/5 shrink-0 snap-start sm:w-[46%];
+    .fi-wi-stats-overview .fi-grid>* {
+        @apply w-full shrink-0 snap-start ;
     }
 }
 
 /* ================= Tabel ================= */
-.fi-ta-table > thead > tr,
+.fi-ta-table>thead>tr,
 .fi-ta-header-cell {
     @apply bg-surface-2;
 }
@@ -307,8 +307,8 @@ html.fi {
 }
 
 .fi-ta-table,
-.fi-ta-table > tbody,
-.fi-ta-table > tbody > tr {
+.fi-ta-table>tbody,
+.fi-ta-table>tbody>tr {
     @apply divide-line;
 }
 
@@ -334,7 +334,7 @@ html.fi {
     @apply border border-transparent bg-primary text-on-primary hover:bg-primary-hover hover:text-on-primary;
 }
 
-.fi-btn.fi-color-primary:not(.fi-outlined) > .fi-icon {
+.fi-btn.fi-color-primary:not(.fi-outlined)>.fi-icon {
     @apply text-on-primary;
 }
 
@@ -345,8 +345,8 @@ html.fi {
     @apply border border-line bg-surface text-ink ring-0 hover:border-line-strong hover:bg-surface-3;
 }
 
-.fi-btn.fi-color-gray > .fi-icon,
-.fi-btn:not(.fi-color) > .fi-icon {
+.fi-btn.fi-color-gray>.fi-icon,
+.fi-btn:not(.fi-color)>.fi-icon {
     @apply text-muted;
 }
 
@@ -358,17 +358,17 @@ html.fi {
 }
 
 .fi-btn.fi-color-danger,
-.fi-btn.fi-color-danger > .fi-icon {
+.fi-btn.fi-color-danger>.fi-icon {
     @apply text-danger-ink;
 }
 
 .fi-btn.fi-color-success,
-.fi-btn.fi-color-success > .fi-icon {
+.fi-btn.fi-color-success>.fi-icon {
     @apply text-success-ink;
 }
 
 .fi-btn.fi-color-warning,
-.fi-btn.fi-color-warning > .fi-icon {
+.fi-btn.fi-color-warning>.fi-icon {
     @apply text-warning-ink;
 }
 
@@ -438,6 +438,7 @@ html.fi {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     .fi-body *,
     .fi-body *::before,
     .fi-body *::after {

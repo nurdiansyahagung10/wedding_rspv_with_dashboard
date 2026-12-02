@@ -17,11 +17,6 @@ class Dashboard extends BaseDashboard
     {
         return [
             GuestActions::scanQr(),
-            Action::make('guests')
-                ->label('Daftar Tamu')
-                ->icon(Heroicon::OutlinedUsers)
-                ->color('gray')
-                ->url(fn (): string => GuestResource::getUrl('index')),
             Action::make('createGuest')
                 ->label('Tambah Tamu')
                 ->icon(Heroicon::OutlinedPlus)

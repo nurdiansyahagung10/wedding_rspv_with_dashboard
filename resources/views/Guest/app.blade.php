@@ -142,7 +142,7 @@
                         <h3 class="font-serif text-3xl mb-2 font-normal">Holy Matrimony</h3>
                         <div class="text-inkMuted text-sm leading-relaxed">
                             <b class="text-ink">Sabtu, 12 Desember 2026</b><br>
-                            08.30 WIB<br><br>
+                            09.00 WIB<br><br>
                         </div>
 
 
@@ -308,7 +308,7 @@
                         @php($entryQr = $data->entryQrDataUri())
                         <!-- QR Masuk Tamu Private -->
                         <div id="entryQrBox"
-                            class="text-center border border-goldBorder bg-white rounded-2xl p-5 mb-6 {{ $entryQr ? '' : 'hidden' }}">
+                            class="text-center  rounded-2xl p-5 mb-6 {{ $entryQr ? '' : 'hidden' }}">
                             <span class="text-xs text-goldDark uppercase tracking-wider font-semibold">QR Code Masuk</span>
                             <img id="entryQrImage" @if ($entryQr) src="{{ $entryQr }}" @endif
                                 alt="QR code masuk untuk {{ $data->name }}" class="w-52 h-52 mx-auto my-3">
@@ -329,7 +329,7 @@
                             <span id="summaryAttendingBadge">
                                 @if ($data->is_attending === 'yes' || $data->is_attending === '1' || $data->is_attending === 1 || $data->is_attending === true)
                                     <span
-                                        class="px-2.5 py-0.5 rounded-full font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                        class="px-2.5 py-0.5 rounded-full font-semibold bg-green-50 text-green-700 border border-green-200">
                                         Akan Hadir
                                     </span>
                                 @else
@@ -494,7 +494,7 @@
             </div>
         </section>
     @endif
-    
+
     <!-- Footer -->
     <footer class="pb-26 px-5 text-center ">
         <div class="font-serif text-4xl sm:text-5xl text-goldDark mb-2 font-normal">Christy &amp; Gideon</div>

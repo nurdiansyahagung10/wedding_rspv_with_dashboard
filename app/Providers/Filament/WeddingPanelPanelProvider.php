@@ -60,7 +60,7 @@ class WeddingPanelPanelProvider extends PanelProvider
             ->topbar(false)
             ->sidebarWidth('15rem')
             ->maxContentWidth(Width::Full)
-            ->globalSearchKeyBindings(['command+k', 'ctrl+k'])
+            ->globalsearch(false)
             ->renderHook(
                 PanelsRenderHook::CONTENT_BEFORE,
                 fn (): View => view('filament.panel.topbar'),

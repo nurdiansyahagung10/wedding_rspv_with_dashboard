@@ -19,7 +19,6 @@ class ListGuests extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
-            GuestActions::back(fn (): string => Dashboard::getUrl(), 'Dashboard'),
             GuestActions::scanQr(),
             CreateAction::make()
                 ->label('Tambah Tamu')
