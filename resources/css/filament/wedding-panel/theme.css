@@ -320,6 +320,57 @@ html.fi {
     @apply text-[0.8125rem];
 }
 
+/* ================= Filter aktif ================= */
+.fi-ta-filter-indicators {
+    @apply items-center gap-x-4 border-b border-line bg-surface-2 px-4 py-2.5 sm:px-6;
+}
+
+.fi-ta-filter-indicators>:nth-child(1) {
+    @apply flex-row flex-wrap items-center gap-x-3 gap-y-2;
+}
+
+.fi-ta-filter-indicators-label {
+    @apply text-[0.6875rem] font-semibold tracking-[0.06em] text-muted uppercase;
+}
+
+.fi-ta-filter-indicators-badges-ctn {
+    @apply gap-2;
+}
+
+/* Chip: huruf normal (bukan kapital), lebih besar dari tag status. */
+.fi-ta-filter-indicators .fi-badge {
+    @apply h-7 gap-x-1.5 rounded-full border border-line-strong bg-surface py-0 ps-3 pe-1.5 text-xs font-medium tracking-normal text-ink normal-case shadow-xs;
+}
+
+.fi-ta-filter-indicators .fi-badge.fi-color-success {
+    @apply border-success-ink/25 bg-success-soft text-success-ink;
+}
+
+.fi-ta-filter-indicators .fi-badge.fi-color-warning {
+    @apply border-warning-ink/25 bg-warning-soft text-warning-ink;
+}
+
+.fi-ta-filter-indicators .fi-badge.fi-color-danger {
+    @apply border-danger-ink/25 bg-danger-soft text-danger-ink;
+}
+
+.fi-ta-filter-indicators .fi-badge.fi-color-info {
+    @apply border-info-ink/25 bg-info-soft text-info-ink;
+}
+
+.fi-ta-filter-indicators .fi-badge-delete-btn {
+    @apply -me-0.5 grid size-5 place-items-center rounded-full opacity-70 transition hover:bg-ink/10 hover:opacity-100;
+}
+
+.fi-ta-filter-indicators .fi-badge-delete-btn .fi-icon {
+    @apply size-3.5;
+}
+
+/* "Hapus semua" jadi tautan teks kecil di kanan. */
+.fi-ta-filter-indicators>.fi-icon-btn {
+    @apply mt-0 size-7 shrink-0 rounded-full border border-line bg-surface text-muted hover:text-ink;
+}
+
 /* ================= Tombol ================= */
 .fi-btn {
     @apply min-h-10 rounded-lg px-3 py-1.5 text-[0.8125rem] font-medium shadow-xs sm:min-h-8;

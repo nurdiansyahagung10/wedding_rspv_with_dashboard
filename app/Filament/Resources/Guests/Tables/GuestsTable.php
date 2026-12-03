@@ -10,6 +10,7 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\Indicator;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
@@ -108,24 +109,48 @@ class GuestsTable
             ])
             ->filters([
                 TernaryFilter::make('has_answer')
-                    ->label('Sudah RSVP'),
+                    ->label('Sudah RSVP')
+                    ->trueLabel('Sudah RSVP')
+                    ->falseLabel('Belum RSVP')
+                    ->indicateUsing(fn (array $state): array => self::indicator(
+                        $state['value'] ?? null,
+                        ['1' => 'RSVP: Sudah', '0' => 'RSVP: Belum'],
+                        ['1' => 'success', '0' => 'gray'],
+                    )),
 
                 TernaryFilter::make('is_checked_in')
-                    ->label('Sudah Check-in'),
+                    ->label('Sudah Check-in')
+                    ->trueLabel('Sudah check-in')
+                    ->falseLabel('Belum check-in')
+                    ->indicateUsing(fn (array $state): array => self::indicator(
+                        $state['value'] ?? null,
+                        ['1' => 'Check-in: Sudah', '0' => 'Check-in: Belum'],
+                        ['1' => 'success', '0' => 'gray'],
+                    )),
 
                 SelectFilter::make('is_attending')
                     ->label('Status Hadir')
                     ->options([
-                        'yes' => 'Hadir',
-                        'no' => 'Tidak Hadir',
-                    ]),
+                        1 => 'Hadir',
+                        0 => 'Tidak Hadir',
+                    ])
+                    ->indicateUsing(fn (array $state): array => self::indicator(
+                        $state['value'] ?? null,
+                        ['1' => 'Kehadiran: Hadir', '0' => 'Kehadiran: Tidak hadir'],
+                        ['1' => 'success', '0' => 'danger'],
+                    )),
 
                 SelectFilter::make('is_private_cat')
                     ->label('Lokasi Resepsi')
                     ->options([
                         1 => 'Lantai 2 Gedung',
                         0 => 'Area Tenda (Lt. Dasar)',
-                    ]),
+                    ])
+                    ->indicateUsing(fn (array $state): array => self::indicator(
+                        $state['value'] ?? null,
+                        ['1' => 'Lokasi: Lantai 2 Gedung', '0' => 'Lokasi: Area Tenda'],
+                        ['1' => 'warning', '0' => 'info'],
+                    )),
             ])
             ->actions([
                 GuestActions::downloadQr(),
@@ -159,5 +184,25 @@ class GuestsTable
                     DeleteBulkAction::make()->visible(fn() => !auth()->user()->isStaff()),
                 ]),
             ]);
+    }
+
+    /**
+     * Chip filter aktif: label jelas, warna sesuai nilai, dan bisa dihapus satu per satu.
+     *
+     * @param  array<string, string>  $labels
+     * @param  array<string, string>  $colors
+     * @return array<int, Indicator>
+     */
+    private static function indicator(mixed $value, array $labels, array $colors): array
+    {
+        if ($value === null || $value === '' || ! isset($labels[(string) $value])) {
+            return [];
+        }
+
+        return [
+            Indicator::make($labels[(string) $value])
+                ->color($colors[(string) $value] ?? 'gray')
+                ->removeField('value'),
+        ];
     }
 }

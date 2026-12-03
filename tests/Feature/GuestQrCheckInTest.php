@@ -216,3 +216,25 @@ it('hides QR download from staff', function () {
 
     Livewire::test(ListGuests::class)->assertTableActionHidden('downloadQr', $guest);
 });
+
+it('shows readable indicator chips for active filters', function () {
+    $this->actingAs(User::factory()->create(['role' => 'admin']));
+    makeGuest();
+
+    Livewire::test(ListGuests::class)
+        ->filterTable('is_private_cat', 1)
+        ->filterTable('has_answer', true)
+        ->assertSee('Lokasi: Lantai 2 Gedung')
+        ->assertSee('RSVP: Sudah');
+});
+
+it('filters guests by attendance status', function () {
+    $this->actingAs(User::factory()->create(['role' => 'admin']));
+    $yes = makeGuest(['name' => 'Hadir Satu']);
+    $no = makeGuest(['name' => 'Absen Dua', 'is_attending' => false]);
+
+    Livewire::test(ListGuests::class)
+        ->filterTable('is_attending', 1)
+        ->assertCanSeeTableRecords([$yes])
+        ->assertCanNotSeeTableRecords([$no]);
+});
